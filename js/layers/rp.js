@@ -75,7 +75,7 @@ addLayer("rp", {
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "static", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 4, // Prestige currency exponent
+    exponent: 0.00001, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         return mult
@@ -137,7 +137,7 @@ addLayer("rp", {
                 return rankApplies
             },
             description() {return "Points boosts Rankings effects."+`(Applies to Rankings I-${formatRoman(this.apply())})`},
-            cost: new Decimal(3e10),
+            cost: new Decimal(3e9),
             unlocked() {return player.rp.points.gte(1)},
             effect() {let eff = new Decimal(1)
                 eff = player.points.max(1).log10().add(1).mul(2.653)
@@ -156,7 +156,7 @@ addLayer("rp", {
         12: {
             title: "Rankings II",
             description: "Rankings points reduces cost to tier up",
-            cost: new Decimal(1e12),
+            cost: new Decimal(1e6),
             unlocked() {return player.rp.points.gte(1)},
             effect() {let eff = new Decimal(1)
                 eff = player.rp.points.mul(1.75).floor()
@@ -169,7 +169,7 @@ addLayer("rp", {
         13: {
             title: "Rankings III",
             description: "Autobuy 1st and 2nd ranking and it doesn't cost anything (except for tier and tetr up).",
-            cost: new Decimal(1e21),
+            cost: new Decimal(1e11),
             unlocked() {return player.rp.points.gte(1)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -195,7 +195,7 @@ addLayer("rp", {
         22: {
             title: "Rankings V",
             description: "Unlock Pent.<br>Remove Tier Up requirement display from rankings.",
-            cost: new Decimal(1e24),
+            cost: new Decimal(1e22),
             unlocked() {return player.rp.points.gte(2)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -219,7 +219,7 @@ addLayer("rp", {
                 eff = softcap(eff, new Decimal(1e5),0.15)
             return eff;},
             effectDisplay() {return "x"+format(upgradeEffect("rp", 31),4)},
-            cost: new Decimal(3e59),
+            cost: new Decimal(3e40),
             unlocked() {return player.rp.points.gte(4)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -237,7 +237,7 @@ addLayer("rp", {
         33: {
             title: "Rankings IX",
             description: "Pent Up doesn't reset anything. Remove Rankings I's effect softcap, effect formula is better.",
-            cost: new Decimal(1e70),
+            cost: new Decimal(1e60),
             unlocked() {return player.rp.points.gte(4)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -246,7 +246,7 @@ addLayer("rp", {
         41: {
             title: "Rankings X",
             description: "Rankings IV's effect softcap is removed, and the effect formula is much better.",
-            cost: new Decimal(5e84),
+            cost: new Decimal(5e30),
             unlocked() {return player.rp.points.gte(4)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -255,7 +255,7 @@ addLayer("rp", {
         42: {
             title: "Rankings XI",
             description: "Rankings V's effect scales 3rd Rankings effect softcap start.",
-            cost: new Decimal(1e120),
+            cost: new Decimal(1e40),
             unlocked() {return player.rp.points.gte(5)},
             effect() {let eff = new Decimal(1)
                 let data = gridEffect('rp',202).eff
@@ -270,7 +270,7 @@ addLayer("rp", {
         43: {
             title: "Rankings XII",
             description: "Unlock next challenge. Autobuy 5th ranking and it doesn't cost anything.",
-            cost: new Decimal(1e140),
+            cost: new Decimal(1e50),
             unlocked() {return player.rp.points.gte(5)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -279,7 +279,7 @@ addLayer("rp", {
         51: {
             title: "Rankings XIII",
             description: "Tier's boost to Rankings's effect is much better. Softcap weakening while in Rankings <strike>Un</strike>limited is better.",
-            cost: new Decimal(1e145),
+            cost: new Decimal(1e10),
             unlocked() {return player.rp.points.gte(5)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -306,7 +306,7 @@ addLayer("rp", {
         61: {
             title: "Rankings XVI",
             description: "Unlock Hex, a new Rankings tier that will boost Rankings effect <b>after</b> 3rd softcap. Remove Tetr req-s display",
-            cost: new Decimal(1e206),
+            cost: new Decimal(1e204),
             unlocked() {return player.rp.points.gte(6)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -315,7 +315,7 @@ addLayer("rp", {
         62: {
             title: "Rankings XVII",
             description: "Weaken Rankings XI's effect 1st softcap.",
-            cost: new Decimal(3e261),
+            cost: new Decimal(3e260),
             unlocked() {return player.rp.points.gte(6)},
                 currencyDisplayName: "points",
                 currencyInternalName: "points",
@@ -324,7 +324,7 @@ addLayer("rp", {
         63: {
             title: "Rankings XVIII",
             description: "Increase Hex Up chance and its effect based on current points.",
-            cost: new Decimal(1e290),
+            cost: new Decimal(5.66e289),
             effect() {let eff = new Decimal(1)
                     eff = player.points.max(1).log10().max(1).log10().pow(0.5).add(1)
             return eff;},
@@ -338,7 +338,7 @@ addLayer("rp", {
     challenges: {
     11: {
         name: "Rankcapped!",
-        completionLimit: new Decimal(3),
+        completionLimit: new Decimal(6),
         onEnter() {
             for (i in player.rp.grid) {
                 player.rp.grid[i] = {type: 'normal', tier: 0,tetr:0,pent:0,hex:0,oct:0}
@@ -356,7 +356,7 @@ addLayer("rp", {
         challengeDescription() {return "Completions: "+format(challengeCompletions('rp',11),0)+"/"+format(this.completionLimit,0)+"<br>You cant tier your rankings up, and ranks are capped at <b>[ Rank "+formatRoman(this.rankCap())+" ]</b>"},
         unlocked() { return hasUpgrade('rp',32)},
         goal: function(){
-            let goal=new Decimal(1e22).pow(new Decimal(challengeCompletions('rp',11)/5).add(1))
+            let goal=new Decimal(1e20).pow(new Decimal(challengeCompletions('rp',11)/5).add(1))
             if (challengeCompletions('rp',11)==2) goal = new Decimal(1e28)
             return goal
         },
